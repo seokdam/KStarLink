@@ -128,7 +128,7 @@ app.get('/', (c) => {
   }).join('')}
   `
 
-  return c.html(String(layout(content, 'ko', 'KStarLink', 'K-컬처 매거진 — K-드라마, K-팝, K-영화 최신 소식')))
+  return c.html(layout(content, 'ko', 'KStarLink', 'K-컬처 매거진 — K-드라마, K-팝, K-영화 최신 소식'))
 })
 
 // ── HOME (EN) ───────────────────────────────────────
@@ -199,7 +199,7 @@ app.get('/en', (c) => {
   }).join('')}
   `
 
-  return c.html(String(layout(content, 'en', 'KStarLink', 'K-Culture Magazine — K-Drama, K-Pop, Korean Film')))
+  return c.html(layout(content, 'en', 'KStarLink', 'K-Culture Magazine — K-Drama, K-Pop, Korean Film'))
 })
 
 // ── CATEGORY PAGES ──────────────────────────────────
@@ -232,7 +232,7 @@ app.get('/category/:slug', (c) => {
     }
   </section>`
 
-  return c.html(String(layout(content, 'ko', cat?.name.ko || slug, `KStarLink ${cat?.name.ko} 기사`)))
+  return c.html(layout(content, 'ko', cat?.name.ko || slug, `KStarLink ${cat?.name.ko} 기사`))
 })
 
 app.get('/en/category/:slug', (c) => {
@@ -264,7 +264,7 @@ app.get('/en/category/:slug', (c) => {
     }
   </section>`
 
-  return c.html(String(layout(content, 'en', cat?.name.en || slug, `KStarLink ${cat?.name.en} Articles`)))
+  return c.html(layout(content, 'en', cat?.name.en || slug, `KStarLink ${cat?.name.en} Articles`))
 })
 
 // ── ALL ARTICLES ─────────────────────────────────────
@@ -284,7 +284,7 @@ app.get('/all', (c) => {
       ${latest.map(a => articleCard(a, lang)).join('')}
     </div>
   </section>`
-  return c.html(String(layout(content, 'ko', '전체 기사')))
+  return c.html(layout(content, 'ko', '전체 기사'))
 })
 
 app.get('/en/all', (c) => {
@@ -303,7 +303,7 @@ app.get('/en/all', (c) => {
       ${latest.map(a => articleCard(a, lang, '/en')).join('')}
     </div>
   </section>`
-  return c.html(String(layout(content, 'en', 'All Articles')))
+  return c.html(layout(content, 'en', 'All Articles'))
 })
 
 // ── ARTICLE DETAIL (KO) ──────────────────────────────
@@ -311,7 +311,7 @@ app.get('/article/:slug', (c) => {
   const slug = c.req.param('slug')
   const lang: 'ko' = 'ko'
   const article = getArticleBySlug(slug)
-  if (!article) return c.html(String(layout('<div class="section" style="text-align:center;padding:100px 24px"><h1>404</h1><p>기사를 찾을 수 없습니다.</p><a href="/" style="color:var(--red)">홈으로</a></div>', 'ko', '404')), 404)
+  if (!article) return c.html(layout('<div class="section" style="text-align:center;padding:100px 24px"><h1>404</h1><p>기사를 찾을 수 없습니다.</p><a href="/" style="color:var(--red)">홈으로</a></div>', 'ko', '404'), 404)
 
   const related = articles.filter(a => a.category === article.category && a.id !== article.id).slice(0, 3)
   const bodyHtml = renderMarkdown(article.content[lang])
@@ -354,7 +354,7 @@ app.get('/article/:slug', (c) => {
     </div>
   </div>` : ''}`
 
-  return c.html(String(layout(content, 'ko', article.title[lang], article.excerpt[lang], article.thumbnail)))
+  return c.html(layout(content, 'ko', article.title[lang], article.excerpt[lang], article.thumbnail))
 })
 
 // ── ARTICLE DETAIL (EN) ──────────────────────────────
@@ -362,7 +362,7 @@ app.get('/en/article/:slug', (c) => {
   const slug = c.req.param('slug')
   const lang: 'en' = 'en'
   const article = getArticleBySlug(slug)
-  if (!article) return c.html(String(layout('<div class="section" style="text-align:center;padding:100px 24px"><h1>404</h1><p>Article not found.</p><a href="/en" style="color:var(--red)">Go Home</a></div>', 'en', '404')), 404)
+  if (!article) return c.html(layout('<div class="section" style="text-align:center;padding:100px 24px"><h1>404</h1><p>Article not found.</p><a href="/en" style="color:var(--red)">Go Home</a></div>', 'en', '404'), 404)
 
   const related = articles.filter(a => a.category === article.category && a.id !== article.id).slice(0, 3)
   const bodyHtml = renderMarkdown(article.content[lang])
@@ -405,7 +405,7 @@ app.get('/en/article/:slug', (c) => {
     </div>
   </div>` : ''}`
 
-  return c.html(String(layout(content, 'en', article.title[lang], article.excerpt[lang], article.thumbnail)))
+  return c.html(layout(content, 'en', article.title[lang], article.excerpt[lang], article.thumbnail))
 })
 
 // ── API ──────────────────────────────────────────────

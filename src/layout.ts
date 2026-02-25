@@ -1,13 +1,10 @@
-import { html } from 'hono/html'
-import type { Category } from './data'
-
 export const layout = (
   content: string,
   lang: 'ko' | 'en' = 'ko',
   title: string = 'KStarLink',
   description: string = 'K-컬처 매거진 | K-Culture Magazine',
   ogImage: string = '/uploads/kstarlink-logo.png'
-) => html`<!DOCTYPE html>
+): string => `<!DOCTYPE html>
 <html lang="${lang === 'ko' ? 'ko-KR' : 'en-US'}">
 <head>
   <meta charset="UTF-8" />
@@ -824,7 +821,7 @@ export const layout = (
 
   <!-- MAIN CONTENT -->
   <main>
-    ${{ toString: () => content }}
+    ${content}
   </main>
 
   <!-- FOOTER -->
